@@ -6,6 +6,7 @@ import { BookingSlotSection } from "./components/BookingSlotSection";
 import { AdminBookingPanel } from "./components/AdminBookingPanel";
 import { BrainsBehindMission } from "./components/BrainsBehindMission";
 import { ContactSection } from "./components/ContactSection";
+import { ClientCredentialRequestSection } from "./components/ClientCredentialRequestSection";
 import { GoogleSignInModal, type GoogleUser } from "./components/GoogleSignInModal";
 import { ClientLoginPage } from "./components/ClientLoginPage";
 import { V2VWatermarkBadge } from "./components/V2VWatermarkBadge";
@@ -17,9 +18,14 @@ interface SolarHarvestAppProps {
 
 export default function SolarHarvestApp({ initialView = "client" }: SolarHarvestAppProps) {
   const [activeView, setActiveView] = useState<"client" | "admin">(initialView);
+
+  useEffect(() => {
+    setActiveView(initialView);
+  }, [initialView]);
   const [logoUrl, setLogoUrl] = useState<string>("");
   const [bookingPanelOpen, setBookingPanelOpen] = useState<boolean>(true);
   const [selectedAcreageTier, setSelectedAcreageTier] = useState<string>("Field Consultation Slot");
+  const [credentialSectionMode, setCredentialSectionMode] = useState<"request" | "forgot" | "report">("request");
   // Admin Bearer token is kept strictly in React memory (never persisted in localStorage/sessionStorage)
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [refreshSignal, setRefreshSignal] = useState<number>(0);
@@ -67,6 +73,12 @@ export default function SolarHarvestApp({ initialView = "client" }: SolarHarvest
   };
 
   const handleNavigateClient = (sectionId?: string) => {
+    if (sectionId === "report-issue") {
+      setCredentialSectionMode("report");
+      sectionId = "credential-request";
+    } else if (sectionId === "credential-request") {
+      setCredentialSectionMode("request");
+    }
     if (activeView !== "client") {
       setActiveView("client");
       setTimeout(() => scrollToSection(sectionId), 60);
@@ -151,6 +163,7 @@ export default function SolarHarvestApp({ initialView = "client" }: SolarHarvest
         <main>
           {/* 1. Website Logo & Hero */}
           <HeroLogoSection
+            logoUrl={logoUrl}
             onBookSlotClick={handleBookSlotClick}
             onExploreWorkClick={() => scrollToSection("our-work")}
           />
@@ -168,6 +181,13 @@ export default function SolarHarvestApp({ initialView = "client" }: SolarHarvest
             onBookingCreated={() => setRefreshSignal((prev) => prev + 1)}
             user={user}
             onOpenSignIn={() => setSignInModalOpen(true)}
+          />
+
+          {/* 3b. Clean Client Credential Request, Forgot Password & Report Service Issue Section */}
+          <ClientCredentialRequestSection
+            user={user}
+            activeMode={credentialSectionMode}
+            onModeChange={setCredentialSectionMode}
           />
 
           {/* 4. Brains Behind the Mission (Extracted from previous application) */}
@@ -204,6 +224,12 @@ export default function SolarHarvestApp({ initialView = "client" }: SolarHarvest
             >
               Contact
             </button>
+            <a
+              href="/agx"
+              className="hover:text-white transition-colors"
+            >
+              V2V-AGX Portal
+            </a>
             <button
               type="button"
               onClick={() => {

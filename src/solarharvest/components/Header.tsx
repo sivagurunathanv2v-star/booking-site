@@ -81,6 +81,26 @@ export function Header({
               Book Slot
             </a>
             <a
+              href="#credential-request"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("credential-request");
+              }}
+              className="whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 transition-all duration-150 hover:bg-white/10 hover:text-white"
+            >
+              Credentials
+            </a>
+            <a
+              href="#report-issue"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("report-issue");
+              }}
+              className="whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 transition-all duration-150 hover:bg-white/10 hover:text-white"
+            >
+              Report Issue
+            </a>
+            <a
               href="#brains-behind-mission"
               onClick={(e) => {
                 e.preventDefault();
@@ -190,7 +210,7 @@ export function Header({
       {mobileOpen && activeView !== "admin" && (
         <nav
           aria-label="Mobile Navigation"
-          className="border-t border-white/15 bg-[#0B1611]/90 px-5 py-4 backdrop-blur-xl md:hidden"
+          className="border-t border-white/15 bg-[#0B1611]/90 px-5 py-4 backdrop-blur-xl lg:hidden"
         >
           {user ? (
             <div className="mb-3 flex items-center justify-between rounded-lg border border-white/20 bg-white/10 p-3 text-xs">
@@ -242,6 +262,20 @@ export function Header({
               className="min-h-[44px] rounded-md px-3 text-left hover:bg-white/10 hover:text-white"
             >
               Book Slot
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick("credential-request")}
+              className="min-h-[44px] rounded-md px-3 text-left hover:bg-white/10 hover:text-white"
+            >
+              Credentials
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick("report-issue")}
+              className="min-h-[44px] rounded-md px-3 text-left hover:bg-white/10 hover:text-white"
+            >
+              Report Issue
             </button>
             <button
               type="button"

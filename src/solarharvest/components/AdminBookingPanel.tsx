@@ -485,10 +485,13 @@ export function AdminBookingPanel({
               {/* Header strip */}
               <div className="border-b border-white/15 bg-gradient-to-r from-[#132219]/90 via-[#173324]/90 to-[#1B1438]/90 px-7 py-6 text-white sm:px-8">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-emerald-300">
-                    <ShieldCheck className="h-4 w-4" />
-                    Admin Login · Slot Timing Approval &amp; Schedule Control
-                  </p>
+                  <h2
+                    className="flex items-center gap-2.5 text-3xl font-bold tracking-tight text-white"
+                    style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+                  >
+                    <ShieldCheck className="h-6 w-6 text-emerald-300" />
+                    Admin Login
+                  </h2>
                   {standalone && onBackToClient && (
                     <button
                       type="button"
@@ -499,19 +502,11 @@ export function AdminBookingPanel({
                     </button>
                   )}
                 </div>
-                <h2
-                  className="mt-2.5 text-3xl font-bold tracking-tight text-white"
-                  style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                >
-                  Admin Login
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                  {authStatus === "unconfigured"
-                    ? "Admin access is disabled. Set SOLARHARVEST_ADMIN_PASSWORD in this service's Render Environment settings, then redeploy."
-                    : authSource === "changed"
-                    ? "Sign in with your updated administrator password."
-                    : "Administrators can sign in here to view all slot booking requests, approve or decline slot timings, and track client payments."}
-                </p>
+                {authStatus === "unconfigured" && (
+                  <p className="mt-1.5 text-xs leading-relaxed text-amber-200">
+                    Admin access is disabled. Set SOLARHARVEST_ADMIN_PASSWORD in this service&apos;s Render Environment settings, then redeploy.
+                  </p>
+                )}
               </div>
 
               {/* Form body */}

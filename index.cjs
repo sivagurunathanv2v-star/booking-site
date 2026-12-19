@@ -11,6 +11,7 @@ const fs = require('fs');
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const MAIN_ADMIN_EMAIL = 'arunsekar.v2v@gmail.com';
 const authSecret = process.env.AUTH_SECRET || crypto.randomBytes(32).toString('hex');
@@ -18,14 +19,14 @@ const { setMainAdminPassword } = require('./solarharvest-server/bookingRoutes.cj
 
 app.use(cors({
     origin: '*',
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 app.use((req, res, next) => {
     res.header('Access-Control-Allow-Origin', '*');
-    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    res.header('Access-Control-Allow-Headers', 'Content-Type', 'Authorization');
     if (req.method === 'OPTIONS') {
         return res.sendStatus(200);
     }
@@ -1437,6 +1438,10 @@ registerManagerRoutes(app, pool, { requireAdminUser, requireMainAdmin, isTruthy 
 // ==================== SOLARHARVEST BOOKING APPLICATION ROUTES ====================
 const { registerSolarHarvestRoutes } = require('./solarharvest-server/bookingRoutes.cjs');
 registerSolarHarvestRoutes(app);
+
+// ==================== V2V-AGX CREDENTIAL & SERVICE MANAGEMENT ROUTES ====================
+const { registerAgxRoutes } = require('./solarharvest-server/agxRoutes.cjs');
+registerAgxRoutes(app);
 
 // Serve static frontend files from dist directory with SPA fallback
 const distPath = path.join(__dirname, 'dist');

@@ -438,8 +438,8 @@ export function BookingSlotSection({
       setLookupRef(result.referenceCode);
       setLookupEmail(result.clientEmail);
       setSelectedSlotId(null);
-      setClientName("");
-      setClientEmail("");
+      setClientName(user?.name || "");
+      setClientEmail(user?.email || "");
       setClientPhone("");
       setFarmLocation("");
       setNotes("");
@@ -1228,7 +1228,7 @@ export function BookingSlotSection({
                                 </p>
                               </div>
 
-                              <div className="shrink-0">
+                              <div className="shrink-0 flex items-center gap-2">
                                 {b.status === "approved_awaiting_payment" ? (
                                   <button
                                     type="button"
@@ -1242,10 +1242,30 @@ export function BookingSlotSection({
                                     <CreditCard className="h-3.5 w-3.5" />
                                     Pay Now (1500) &amp; Confirm
                                   </button>
-                                ) : b.status === "confirmed" ? (
-                                  <span className="inline-flex items-center gap-1 rounded-md bg-[#EEF7F2] px-2.5 py-1 text-xs font-semibold text-[#15663E]">
+                                ) : b.status === "confirmed" || b.status === "completed" ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setLookupResult(b);
+                                      setLookupRef(b.reference_code);
+                                      setLookupEmail(b.client_email);
+                                    }}
+                                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md bg-[#EEF7F2] px-3 py-1.5 text-xs font-semibold text-[#15663E] hover:bg-[#D1EADC] transition-colors"
+                                  >
                                     <CheckCircle2 className="h-3.5 w-3.5" />
-                                    Paid &amp; Confirmed
+                                    {b.status === "completed" ? "Completed · View Details" : "Paid & Confirmed · View"}
+                                  </button>
+                                ) : b.status === "rejected" ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => setActiveTab("book")}
+                                    className="inline-flex min-h-[34px] items-center gap-1 rounded-md border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-[#B91C1C] hover:bg-red-100 transition-colors"
+                                  >
+                                    Declined · Pick Another
+                                  </button>
+                                ) : b.status === "cancelled" ? (
+                                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-[#64748B]">
+                                    Cancelled
                                   </span>
                                 ) : (
                                   <span className="inline-flex items-center gap-1 rounded-md bg-[#FFFBEB] px-2.5 py-1 text-xs font-medium text-[#B45309]">

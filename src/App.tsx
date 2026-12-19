@@ -21,6 +21,8 @@ import { ToastProvider } from "./components/ui/toast";
 import CookieConsent from "./components/ui/CookieConsent";
 import Chatbot from "./components/Chatbot/Chatbot";
 import SolarHarvestApp from "./solarharvest/SolarHarvestApp";
+import V2VAgxApp from "./agx/V2VAgxApp";
+import { DetailedServiceReportForm } from "./agx/components/DetailedServiceReportForm";
 
 const SCROLL_HASH_OFFSET = 32;
 
@@ -117,7 +119,13 @@ const ManagerSlugRedirect = () => {
 
 const AppShell = () => {
   const { pathname } = useLocation();
-  const isSolarHarvestRoute = pathname === "/" || pathname === "/admin" || pathname.startsWith("/solarharvest");
+  const isSolarHarvestRoute =
+    pathname === "/" ||
+    pathname === "/admin" ||
+    pathname === "/report-issue" ||
+    pathname.startsWith("/solarharvest") ||
+    pathname.startsWith("/agx") ||
+    pathname.startsWith("/service-management");
 
   return (
     <>
@@ -128,6 +136,37 @@ const AppShell = () => {
         <Route path="/solarharvest" element={<SolarHarvestApp initialView="client" />} />
         <Route path="/admin" element={<SolarHarvestApp initialView="admin" />} />
         <Route path="/solarharvest/admin" element={<SolarHarvestApp initialView="admin" />} />
+
+        {/* V2V-AGX Credential & Service Management (Admin & App Maintenance Portals) */}
+        <Route path="/agx" element={<V2VAgxApp />} />
+        <Route path="/service-management" element={<V2VAgxApp />} />
+        <Route
+          path="/report-issue"
+          element={
+            <div className="min-h-screen bg-gradient-to-br from-[#0F0720] via-[#1B1035] to-[#07110C] px-4 py-8 text-white">
+              <div className="mx-auto max-w-4xl space-y-5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5 shadow">
+                      <img src="/v2v-logo.png" alt="V2V Tech" className="h-full w-full object-contain" />
+                    </span>
+                    <div>
+                      <span className="block text-base font-bold">V2V Tech · Solar Smart AgriTech</span>
+                      <span className="block text-xs text-emerald-300">Service Issue Reporting Portal</span>
+                    </div>
+                  </div>
+                  <a
+                    href="/"
+                    className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20"
+                  >
+                    Back to SolarHarvest
+                  </a>
+                </div>
+                <DetailedServiceReportForm />
+              </div>
+            </div>
+          }
+        />
 
         {/* Previous Vision2Value Application Routes (preserved separately) */}
         <Route path="/v2v-legacy" element={<Home />} />

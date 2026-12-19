@@ -278,7 +278,7 @@ const registerSolarHarvestRoutes = (app) => {
         return res.status(401).json({ error: 'Google token audience mismatch.' });
       }
 
-      const email = normalizeEmail(tokenInfo.email);
+      const email = String(tokenInfo.email || '').trim().toLowerCase();
       const name = (tokenInfo.name || email.split('@')[0] || 'Google User').trim();
       const avatar = (tokenInfo.picture || '').trim();
 

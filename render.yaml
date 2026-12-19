@@ -4,7 +4,8 @@ services:
     runtime: node
     plan: free
     buildCommand: npm install && npm run build
-    startCommand: node index.cjs
+    startCommand: npm start
+    healthCheckPath: /api/solarharvest/settings
     envVars:
       - key: NODE_ENV
         value: production
@@ -13,4 +14,14 @@ services:
       - key: INITIAL_ADMIN_PASSWORD
         sync: false
       - key: SOLARHARVEST_ADMIN_PASSWORD
+        sync: false
+      - key: SOLARHARVEST_SESSION_SECRET
+        generateValue: true
+      - key: AGX_OPERATOR_PASSWORD
+        sync: false
+      - key: AGX_TERMS_VERSION
+        value: "1.0"
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
         sync: false

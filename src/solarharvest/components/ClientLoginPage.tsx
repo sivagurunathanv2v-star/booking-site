@@ -189,14 +189,22 @@ export function ClientLoginPage({ onSignInSuccess, onAdminLoginClick }: ClientLo
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onAdminLoginClick}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-violet-400/40 bg-[#0B1611]/80 px-4 py-2 text-sm font-semibold text-violet-100 shadow-lg backdrop-blur-xl transition-all hover:border-violet-300 hover:bg-violet-600/30 hover:shadow-[0_0_20px_rgba(124,58,237,0.45)]"
-        >
-          <ShieldCheck className="h-4 w-4 text-violet-300" />
-          Admin Login
-        </button>
+        <div className="flex items-center gap-2.5">
+          <a
+            href="/agx"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-400/40 bg-[#0B1611]/80 px-4 py-2 text-sm font-semibold text-emerald-100 shadow-lg backdrop-blur-xl transition-all hover:border-emerald-300 hover:bg-emerald-600/30"
+          >
+            V2V-AGX Portal
+          </a>
+          <button
+            type="button"
+            onClick={onAdminLoginClick}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-violet-400/40 bg-[#0B1611]/80 px-4 py-2 text-sm font-semibold text-violet-100 shadow-lg backdrop-blur-xl transition-all hover:border-violet-300 hover:bg-violet-600/30 hover:shadow-[0_0_20px_rgba(124,58,237,0.45)]"
+          >
+            <ShieldCheck className="h-4 w-4 text-violet-300" />
+            Admin Login
+          </button>
+        </div>
       </header>
 
       {/* Center Login Card */}

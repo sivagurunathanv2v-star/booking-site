@@ -1,11 +1,13 @@
 import { ArrowDown, CalendarDays } from "lucide-react";
 
 interface HeroLogoSectionProps {
+  logoUrl?: string;
   onBookSlotClick: () => void;
   onExploreWorkClick: () => void;
 }
 
 export function HeroLogoSection({
+  logoUrl,
   onBookSlotClick,
   onExploreWorkClick,
 }: HeroLogoSectionProps) {
@@ -16,7 +18,7 @@ export function HeroLogoSection({
           <div className="mb-8 flex flex-col items-center">
             <div className="inline-flex items-center justify-center rounded-2xl bg-white/95 px-6 py-4 shadow-xl">
               <img
-                src="/v2v-logo.png"
+                src={logoUrl || "/v2v-logo.png"}
                 alt="V2V Tech — Vision To Value Technologies"
                 className="max-h-32 w-auto object-contain sm:max-h-40"
               />

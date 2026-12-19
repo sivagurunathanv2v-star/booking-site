@@ -12,5 +12,6 @@ dist/
 *.log
 *.db
 *.sqlite
+solarharvest-server/uploads/
 
 backend/
